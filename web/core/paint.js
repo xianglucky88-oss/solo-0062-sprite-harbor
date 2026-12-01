@@ -1,7 +1,4 @@
-import { surface } from './surface.js';
-import { transfer } from './transfer.js';
+// 预览与完整下载均读取补版/装箱后统一的逐页表面。
 export function paintPage(result,page) {
-  const image=surface(result.size);
-  for(const entry of result.entries) if(entry.page===page) transfer(image,entry);
-  return image;
+  return result.surfaces[page];
 }
