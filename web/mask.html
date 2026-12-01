@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>遮罩合包台</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body style="--accent:#9fd6a8">
+    <header><h1>遮罩合包台</h1><p>把湿痕、磨损与发光强度遮罩合包进不透明 PNG 的红、绿、蓝通道，减少关卡实际加载的纹理页；彩色贴图继续走精灵图集作业。</p><nav><a href="./index.html">精灵图集装箱台</a> · <a href="./mask.html" aria-current="page">遮罩合包台</a></nav></header>
+    <main>
+      <section class="stage" aria-label="预览"><figure><figcaption>合包页预览</figcaption><canvas id="atlas" width="512" height="512" aria-label="当前合包页"></canvas></figure><label>查看通道 <select id="view"><option value="all">合成 RGB</option><option value="r">R 通道</option><option value="g">G 通道</option><option value="b">B 通道</option></select></label><dl id="metrics"></dl></section>
+      <section class="controls" aria-label="工作区"><fieldset><legend>遮罩素材</legend><label>选择 PNG（可多选） <input id="files" type="file" multiple accept="image/png,.png"></label><button id="demo">恢复示例</button><ol id="assets"></ol></fieldset><fieldset><legend>合包</legend><label>页边长 <select id="size"><option selected>128</option><option>256</option><option>512</option><option>1024</option></select></label><label>边缘外扩（像素） <input id="bleed" type="number" min="0" max="8" value="2"></label><label>页数上限 <input id="maxPages" type="number" min="1" max="32" value="1"></label><label>页码 <select id="page"></select></label><button id="pack" class="primary">生成合包</button></fieldset><button id="png">下载当前页 PNG</button><button id="json">下载定位 JSON</button></section>
+    </main>
+    <footer id="status" role="status" aria-live="polite"></footer>
+    <script type="module" src="./mask-main.js"></script>
+  </body>
+</html>
