@@ -3,14 +3,42 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>精灵图集装箱台</title>
+    <title>码头图集工坊</title>
     <link rel="stylesheet" href="./style.css">
   </head>
   <body style="--accent:#edabdf">
-    <header><h1>精灵图集装箱台</h1><p>裁掉透明边、将精灵排入多页图集，为游戏制作交付 PNG 和可恢复锚点的坐标表。</p></header>
+    <header><h1>码头图集工坊</h1><p>裁掉透明边、将精灵排入多页图集；港口的浮雕招牌还要随船灯改变受光。普通作业照旧，招牌作业成对导入颜色稿与法线稿。</p></header>
     <main>
-      <section class="stage" aria-label="预览"><figure><figcaption>图集页预览</figcaption><canvas id="atlas" width="512" height="512" aria-label="当前图集页"></canvas></figure><dl id="metrics"></dl></section>
-      <section class="controls" aria-label="工作区"><fieldset><legend>素材</legend><label>选择 PNG（可多选） <input id="files" type="file" multiple accept="image/png,.png"></label><button id="demo">恢复示例</button><ol id="assets"></ol></fieldset><fieldset><legend>装箱</legend><label>图集边长 <select id="size"><option>128</option><option selected>256</option><option>512</option><option>1024</option></select></label><label>边缘外扩（像素） <input id="bleed" type="number" min="0" max="8" value="2"></label><label>页码 <select id="page"></select></label><button id="pack" class="primary">生成图集</button></fieldset><button id="png">下载当前页 PNG</button><button id="json">下载全部定位 JSON</button></section>
+      <section class="stage" aria-label="预览">
+        <figure><figcaption>招牌受光预览</figcaption><canvas id="atlas" width="512" height="512" aria-label="当前预览"></canvas></figure>
+        <dl id="metrics"></dl>
+      </section>
+      <section class="controls" aria-label="工作区">
+        <fieldset><legend>作业类型</legend>
+          <button id="mode-sprite" aria-pressed="true">普通图集</button>
+          <button id="mode-signage" aria-pressed="false">招牌（成对）</button>
+        </fieldset>
+        <fieldset id="sprites-panel"><legend>素材</legend><label>选择 PNG（可多选） <input id="files" type="file" multiple accept="image/png,.png"></label><button id="demo">恢复示例</button><ol id="assets"></ol></fieldset>
+        <fieldset id="signage-panel" hidden><legend>招牌成对导入</legend>
+          <label>颜色稿（sRGB RGBA，可多选） <input id="sign-colors" type="file" multiple accept="image/png,.png"></label>
+          <label>法线稿（8 位非隔行，可多选，可带 -normal 后缀） <input id="sign-normals" type="file" multiple accept="image/png,.png"></label>
+          <label>默认绿色约定 <select id="sign-green"><option value="up" selected>向上（绿=朝上）</option><option value="down">向下（绿=朝下）</option></select></label>
+          <label>逐素材约定（每行“素材名=向上/向下”，留空沿用默认） <textarea id="sign-overrides" rows="2" placeholder="harbor-second=向下"></textarea></label>
+          <button id="sign-demo">载入验收示例</button><ol id="signs"></ol>
+        </fieldset>
+        <fieldset><legend>装箱</legend><label>图集边长 <select id="size"><option>128</option><option selected>256</option><option>512</option><option>1024</option></select></label><label>边缘外扩（像素） <input id="bleed" type="number" min="0" max="8" value="2"></label><label>页 / 招牌 <select id="page"></select></label><button id="pack" class="primary">生成成品</button></fieldset>
+        <fieldset id="light-panel" hidden><legend>船灯</legend>
+          <label>灯向 X <input id="light-x" type="number" step="0.1" value="0"></label>
+          <label>灯向 Y <input id="light-y" type="number" step="0.1" value="1"></label>
+          <label>灯向 Z <input id="light-z" type="number" step="0.1" value="1"></label>
+          <label><input id="mirror" type="checkbox"> 翻到另一侧（左右镜像）</label>
+          <canvas id="light-gizmo" width="120" height="96" aria-label="当前灯向"></canvas>
+          <p class="hint">非零灯向；Z 为朝外分量。</p>
+        </fieldset>
+        <button id="png">下载当前页 PNG</button>
+        <button id="json">下载定位 JSON</button>
+        <button id="normal-page" hidden>下载法线 PNG</button>
+      </section>
     </main>
     <footer id="status" role="status" aria-live="polite"></footer>
     <script type="module" src="./main.js"></script>
