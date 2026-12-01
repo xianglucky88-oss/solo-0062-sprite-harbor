@@ -29,3 +29,31 @@ ol { padding-left: 1.4rem; max-height: 16rem; overflow: auto; }
 audio, video { display: block; width: 100%; margin-top: .6rem; }
 footer { min-height: 2.7rem; padding: .75rem 0; color: var(--accent); }
 @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+
+/* --- Mode tabs and receiver workbench --- */
+.tabs { display: flex; gap: .4rem; margin: 0 0 .4rem; }
+.tabs button[aria-selected=true] { border-color: var(--accent); color: var(--accent); font-weight: 650; }
+.receiver { margin-top: 1.15rem; }
+.receiver fieldset { display: grid; gap: .3rem; }
+.recv-summary { margin: .2rem 0 .9rem; }
+.recv-note { margin: .2rem 0; padding: .35rem .55rem; border-radius: .4rem; border-left: 3px solid; }
+.recv-good { border-color: #67d6a1; background: #163024; }
+.recv-warn { border-color: #e6c15a; background: #322a16; }
+.recv-bad { border-color: #e87676; background: #341a1a; }
+.recv-tally { font-weight: 650; margin-top: .5rem; }
+.recv-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(17rem, 1fr); gap: 1.15rem; }
+.recv-list { list-style: none; padding: 0; margin: 0 0 1rem; max-height: none; display: grid; gap: .4rem; }
+.recv-page, .recv-sprite { border: 1px solid #364353; border-radius: .5rem; padding: .45rem .6rem; background: #161e27; }
+.recv-page strong { color: #dbe6ef; }
+.recv-ok { color: #7fd6a6; margin: .2rem 0 0; font-size: .85rem; }
+.recv-diff { color: #ec9a9a; margin: .2rem 0 0; font-size: .85rem; }
+.recv-sprite { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .2rem .6rem; }
+.recv-sprite-button { margin: 0; text-align: left; }
+.recv-badge { font-size: .8rem; padding: .1rem .45rem; border-radius: 1rem; border: 1px solid currentColor; }
+.recv-verified .recv-badge, .recv-verified strong { color: #67d6a1; }
+.recv-rejected .recv-badge, .recv-rejected strong { color: #ec8a8a; }
+.recv-review .recv-badge, .recv-review strong { color: #e6c15a; }
+.recv-why { grid-column: 1 / -1; margin: .1rem 0 0; font-size: .82rem; color: #e0a1a1; }
+.recv-note-text { grid-column: 1 / -1; margin: .1rem 0 0; font-size: .82rem; color: #e6c15a; }
+.recv-detail { margin-top: .6rem; }
+@media (max-width: 760px) { .recv-body { grid-template-columns: 1fr; } }

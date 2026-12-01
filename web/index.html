@@ -9,9 +9,29 @@
   <body style="--accent:#edabdf">
     <header><h1>精灵图集装箱台</h1><p>裁掉透明边、将精灵排入多页图集，为游戏制作交付 PNG 和可恢复锚点的坐标表。</p></header>
     <main>
-      <section class="stage" aria-label="预览"><figure><figcaption>图集页预览</figcaption><canvas id="atlas" width="512" height="512" aria-label="当前图集页"></canvas></figure><dl id="metrics"></dl></section>
-      <section class="controls" aria-label="工作区"><fieldset><legend>素材</legend><label>选择 PNG（可多选） <input id="files" type="file" multiple accept="image/png,.png"></label><button id="demo">恢复示例</button><ol id="assets"></ol></fieldset><fieldset><legend>装箱</legend><label>图集边长 <select id="size"><option>128</option><option selected>256</option><option>512</option><option>1024</option></select></label><label>边缘外扩（像素） <input id="bleed" type="number" min="0" max="8" value="2"></label><label>页码 <select id="page"></select></label><button id="pack" class="primary">生成图集</button></fieldset><button id="png">下载当前页 PNG</button><button id="json">下载全部定位 JSON</button></section>
+      <section class="stage" aria-label="预览"><figure><figcaption id="stage-caption">图集页预览</figcaption><canvas id="atlas" width="512" height="512" aria-label="当前图集页"></canvas></figure><dl id="metrics"></dl></section>
+      <section class="controls" aria-label="工作区">
+        <fieldset><legend>素材</legend><label>选择 PNG（可多选） <input id="files" type="file" multiple accept="image/png,.png"></label><button id="demo">恢复示例</button><ol id="assets"></ol></fieldset>
+        <fieldset><legend>装箱</legend><label>图集边长 <select id="size"><option>128</option><option selected>256</option><option>512</option><option>1024</option></select></label><label>边缘外扩（像素） <input id="bleed" type="number" min="0" max="8" value="2"></label><label>页码 <select id="page"></select></label><button id="pack" class="primary">生成图集</button></fieldset>
+        <fieldset><legend>交付</legend><button id="png">下载当前页 PNG</button><button id="json">下载全部定位 JSON</button><button id="receipt">下载收图凭据</button><button id="deliver">打包交付（含凭据）</button></fieldset>
+        <nav class="tabs" role="tablist" aria-label="模式"><button id="tab-send" role="tab" aria-selected="true">发件工作台</button><button id="tab-receive" role="tab" aria-selected="false">收图核验</button></nav>
+      </section>
     </main>
+    <section id="receiver" class="receiver" aria-label="收图核验" hidden>
+      <fieldset><legend>接收文件</legend>
+        <label>交付页 PNG（可多选，可含重名页） <input id="recv-pages" type="file" multiple accept="image/png,.png"></label>
+        <label>定位 JSON（sprites.json） <input id="recv-manifest" type="file" accept="application/json,.json"></label>
+        <label>收图凭据（sprite-receipt.json，可选） <input id="recv-receipt" type="file" accept="application/json,.json"></label>
+        <button id="recv-run" class="primary">开始核验</button>
+      </fieldset>
+      <div id="recv-summary" class="recv-summary"></div>
+      <div class="recv-body">
+        <section><h2>页</h2><ul id="recv-pages-list" class="recv-list"></ul>
+          <h2>精灵核验</h2><ul id="recv-sprites-list" class="recv-list"></ul></section>
+        <section><h2>原画布预览</h2><figure><figcaption id="recv-caption">选择一个已核验的精灵</figcaption><canvas id="recv-canvas" width="256" height="256"></canvas></figure>
+          <div id="recv-detail" class="recv-detail"></div></section>
+      </div>
+    </section>
     <footer id="status" role="status" aria-live="polite"></footer>
     <script type="module" src="./main.js"></script>
   </body>
