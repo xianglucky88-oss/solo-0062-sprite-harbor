@@ -5,8 +5,8 @@ import { frameFor } from './frame.js';
 export function pack(assets,settings) {
   const pages=[];
   const entries=packingOrder(atlasItems(assets,settings)).map(item=>{
-    const {page,slot}=place(pages,item,settings.size);
-    return {...item,page,slot,frame:frameFor(slot,settings.bleed)};
+    const {page,slot,rotated}=place(pages,item,settings);
+    return {...item,page,slot,rotated,frame:frameFor(slot,settings.bleed)};
   });
   return { ...settings,entries,pages:pages.length };
 }

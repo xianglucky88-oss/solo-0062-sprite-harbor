@@ -26,6 +26,7 @@ dl { display: grid; grid-template-columns: 1fr auto; row-gap: .22rem; margin: .6
 dd { margin: 0; font-variant-numeric: tabular-nums; }
 output { color: var(--accent); font-variant-numeric: tabular-nums; }
 ol { padding-left: 1.4rem; max-height: 16rem; overflow: auto; }
+ol label { display: inline; margin: 0; }
 audio, video { display: block; width: 100%; margin-top: .6rem; }
 footer { min-height: 2.7rem; padding: .75rem 0; color: var(--accent); }
 @media (max-width: 760px) { main { grid-template-columns: 1fr; } }

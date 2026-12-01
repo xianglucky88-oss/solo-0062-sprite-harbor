@@ -7,6 +7,6 @@ export async function readImage(file) {
   try {
     const canvas=document.createElement('canvas'); canvas.width=width; canvas.height=height;
     const ctx=canvas.getContext('2d'); ctx.drawImage(bitmap,0,0);
-    return { name:file.name,width,height,data:ctx.getImageData(0,0,width,height).data };
+    return { name:file.name,width,height,data:ctx.getImageData(0,0,width,height).data,allowRotate:false };
   } finally { bitmap.close(); }
 }

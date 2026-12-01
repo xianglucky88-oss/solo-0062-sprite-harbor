@@ -9,6 +9,6 @@ export function atlasItems(assets,{size,bleed}) {
     seen.add(key);
     const item=trim(asset), w=item.rect.w+2*bleed, h=item.rect.h+2*bleed;
     if(w>size||h>size) throw new Error(`${key} 裁切并外扩后超出图集边长。`);
-    return { ...item,key,w,h };
+    return { ...item,key,w,h,allowRotate:asset.allowRotate===true };
   });
 }
