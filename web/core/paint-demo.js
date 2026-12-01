@@ -7,5 +7,5 @@ export function demoSprite(name,width,height,hue,shape) {
     const index=(y*width+x)*4, light=.68+.32*Math.max(0,1-coverage);
     data.set([...hue.map(channel=>channel*light),Math.min(255,(1-coverage)*1350)],index);
   }
-  return {name,width,height,data};
+  return {name,width,height,data,colorSpace:'srgb'};
 }
