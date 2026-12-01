@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>换装作业台 · 精灵图集装箱台</title>
+    <link rel="stylesheet" href="../style.css">
+  </head>
+  <body style="--accent:#8fb7ff">
+    <header>
+      <h1>换装作业台</h1>
+      <p>导入八位非隔行、按 sRGB 解释的索引 PNG，指定可替换颜色的原始索引，输出保留索引身份的图集 PNG 与换色定位 JSON。普通彩色素材请使用 <a href="../index.html">装箱台</a>。</p>
+    </header>
+    <main>
+      <section class="stage" aria-label="预览">
+        <figure><figcaption>图集页预览（索引渲染）</figcaption><canvas id="atlas" width="512" height="512" aria-label="当前图集页"></canvas></figure>
+        <figure><figcaption>离线取图自检（仅使用导出的 PNG 与 JSON）</figcaption><canvas id="probe" width="128" height="128"></canvas></figure>
+        <dl id="metrics"></dl>
+      </section>
+      <section class="controls" aria-label="工作区">
+        <fieldset>
+          <legend>换装素材</legend>
+          <label>选择索引 PNG（可多选） <input id="files" type="file" multiple accept="image/png,.png"></label>
+          <label>换色索引配置（每行：文件名或素材名 + 1~2 个原始索引）
+            <textarea id="rules" rows="5" spellcheck="false">hero.png 4 9
+rival.png 4 9</textarea>
+          </label>
+          <ol id="assets"></ol>
+        </fieldset>
+        <fieldset>
+          <legend>装箱</legend>
+          <label>图集边长 <select id="size"><option>128</option><option selected>256</option><option>512</option><option>1024</option></select></label>
+          <label>边缘外扩（像素） <input id="bleed" type="number" min="0" max="8" value="2"></label>
+          <label>页码 <select id="page"></select></label>
+          <button id="pack" class="primary">生成换装图集</button>
+        </fieldset>
+        <button id="png" disabled>下载当前页索引 PNG</button>
+        <button id="json" disabled>下载换色定位 JSON</button>
+        <fieldset>
+          <legend>离线换色自检</legend>
+          <label>精灵名 <select id="sprite"></select></label>
+          <label>目标 RGB <input id="rgb" type="color" value="#ff3366"></label>
+          <button id="apply" disabled>换色</button>
+          <button id="reset" disabled>恢复默认</button>
+        </fieldset>
+      </section>
+    </main>
+    <footer id="status" role="status" aria-live="polite"></footer>
+    <script type="module" src="./recolor-main.js"></script>
+  </body>
+</html>
