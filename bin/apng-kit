@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# 离线流水线入口：-I 隔离当前目录与环境变量，仅依赖 Python 标准库。
+set -euo pipefail
+LAUNCHER="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/apng_kit_launcher.py"
+exec python3 -I "$LAUNCHER" "$@"
