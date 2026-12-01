@@ -1,5 +1,6 @@
-const sizes=new Set([128,256,512,1024]);
-export function atlasSettings(size,bleed) {
-  if(!sizes.has(size)||!Number.isInteger(bleed)||bleed<0||bleed>8) throw new Error('图集边长或外扩像素无效。');
-  return {size,bleed};
+// 本工作台固定 1024 像素页、零外扩；保留设置对象形状以便装箱/坐标表复用。
+export const ATLAS_SIZE=1024;
+export const ATLAS_BLEED=0;
+export function atlasSettings() {
+  return { size:ATLAS_SIZE, bleed:ATLAS_BLEED };
 }
